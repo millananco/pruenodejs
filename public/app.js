@@ -6,7 +6,7 @@ const form = document.querySelector('#message-form');
 const message = document.querySelector('#message');
 const sendButton = document.querySelector('#send-button');
 
-const endpoint = new URL('/ws', window.location.href);
+const endpoint = new URL('ws', document.baseURI);
 endpoint.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 document.querySelector('#endpoint').textContent = endpoint.href;
 
