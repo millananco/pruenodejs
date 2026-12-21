@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba WebSocket</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Prueba WebSocket</h1>
+      <p>Enviá un mensaje y comprobá que el servidor Node.js lo devuelve.</p>
+    </header>
+
+    <section class="panel connection" aria-label="Conexión">
+      <div>
+        <p id="status" class="status" data-state="closed" role="status">Desconectado</p>
+        <p id="endpoint" class="endpoint"></p>
+      </div>
+      <button id="connection-button" type="button">Conectar</button>
+    </section>
+
+    <section class="panel exchange" aria-labelledby="events-title">
+      <div class="exchange-heading">
+        <h2 id="events-title">Registro de mensajes</h2>
+        <button id="clear-button" type="button" disabled>Limpiar</button>
+      </div>
+      <ol id="events" class="events" role="log" aria-labelledby="events-title"></ol>
+      <form id="message-form">
+        <label for="message">Mensaje</label>
+        <div class="composer">
+          <input id="message" name="message" type="text" maxlength="2000"
+                 placeholder="Escribí un mensaje" autocomplete="off" required disabled>
+          <button class="primary" id="send-button" type="submit" disabled>Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
